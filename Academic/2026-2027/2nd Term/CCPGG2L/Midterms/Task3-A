@@ -1,0 +1,146 @@
+import java.util.Scanner;
+ 
+public class LabTask3 {
+ 
+    //Main output screen
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+ 
+        System.out.println("---------------------------------------\n Date Finished: 12/1/2026 \n---------------------------------------");
+                String Details = studInfo(sc);
+        double average = getEquiv(sc);
+ 
+        System.out.println("\n"+Details);      
+        System.out.println("Report Summary");
+        displayResult(average);
+       
+        sc.close();
+    }
+ 
+    //Student Info
+    public static String studInfo(Scanner sc) {
+ 
+        System.out.print("Student Number#: ");
+        String SNN = sc.nextLine();
+ 
+        System.out.print("Student Name: ");
+        String SNM = sc.nextLine();
+ 
+        System.out.print("Course: ");
+        String CRS = sc.nextLine();
+       
+        System.out.print("Year Level: ");
+        String YRL = sc.nextLine();
+ 
+        System.out.println("---------------------------------------");
+ 
+        String Details = "Student Details: " + SNN +" "+ CRS +" "+ YRL + "\nFull Name: "+SNM+"\n---------------------------------------";
+        return Details;
+ 
+ 
+ }
+ 
+    //Decision
+    public static double getEquiv(Scanner sc) {
+ 
+        //Grade Input
+        System.out.print("Enter Grade 1: ");
+        double Gr1 = sc.nextDouble();
+ 
+        System.out.print("Enter Grade 2: ");
+        double Gr2 = sc.nextDouble();
+ 
+        System.out.print("Enter Grade 3: ");
+        double Gr3 = sc.nextDouble();
+ 
+        System.out.println("---------------------------------------");
+ 
+        double GrAverage = getAverage(Gr1, Gr2, Gr3);
+ 
+        //Grade Equivalent
+        System.out.print("Display Letter Grade or Numeric Grade? [L | N]: ");
+                String input = sc.next();
+        System.out.println("\n\n---------------------------------------");
+ 
+ 
+        switch(input) {
+ 
+            case "L": case "l":
+                 if(GrAverage >= 90 && GrAverage <= 100) {
+                    System.out.println("Letter Grade: A");
+                }
+                else if(GrAverage >= 83 && GrAverage < 90) {
+                    System.out.println("Letter Grade: B");
+                }
+                else if(GrAverage >= 75 && GrAverage < 83) {
+                    System.out.println("Letter Grade: C");
+                }
+                else if(GrAverage >= 60 && GrAverage < 75) {
+                    System.out.println("Letter Grade: D");
+                }
+                else if(GrAverage >= 0 && GrAverage < 60) {
+                    System.out.println("Letter Grade: F");
+                }
+                else {
+                    System.out.println("Invalid Grade");
+                }
+                break;
+ 
+            case "N": case "n":
+                if(GrAverage >= 96 && GrAverage <= 100) {
+                    System.out.println("Numeric Grade: 4.00");
+                }
+                else if(GrAverage >= 90 && GrAverage < 96) {
+                    System.out.println("Numeric Grade: 4.50");
+                }
+                else if(GrAverage >= 84 && GrAverage < 90) {
+                    System.out.println("Numeric Grade: 3.00");
+                }
+                else if(GrAverage >= 77 && GrAverage < 84) {
+                    System.out.println("Numeric Grade: 2.50");
+                }
+                else if(GrAverage >= 70 && GrAverage < 77) {
+                    System.out.println("Numeric Grade: 2.00");
+                }
+                else if(GrAverage >= 0 && GrAverage < 70) {
+                    System.out.println("Numeric Grade: 1.00");
+                }
+                else {
+                    System.out.println("Invalid Grade");
+                }
+                break;
+ 
+            default:
+                System.out.println("Invalid Selection");
+        }
+ 
+        return GrAverage;
+    }
+ 
+    //Average Calculation
+    public static double getAverage(double X, double Y, double Z) {
+        double Average = (X + Y + Z) / 3.0;
+        return Average;
+    }
+ 
+    //Remarks
+    public static String getRemarks(double ave) {
+        if(ave >= 60) {
+            return "Pass";
+        }
+        else {
+            return "Failed";
+        }
+    }
+ 
+    //Display Result
+    public static void displayResult(double a) {
+ 
+ 
+        System.out.println("Average is: " + a);
+ 
+        System.out.println("Remarks: " + getRemarks(a));
+    }
+ 
+}
+ 
